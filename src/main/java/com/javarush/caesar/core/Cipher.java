@@ -32,8 +32,11 @@ public class Cipher {
         StringBuilder stringBuid = new StringBuilder(text.length());
         for (char letter : text.toCharArray()) {
             Integer index = referenceMap.get(Character.toLowerCase(letter));
+
             if (index == null) {
-                stringBuid.append(letter);
+                if (letter == '\n' || letter == '\r' || letter == '\t') {
+                    stringBuid.append(letter);
+                }
             } else {
                 stringBuid.append(alphabet[(index + shift) % size]);
             }
