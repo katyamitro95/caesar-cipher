@@ -4,7 +4,25 @@ import com.javarush.caesar.exception.CipherException;
 
 public class BruteForce {
 
-    public String decryptByBruteForce(String encryptedText, char[] alphabet) throws CipherException {
+    public static class Result {
+        private final String decryptedText;
+        private final int key;
+
+        public Result(String decryptedText, int key) {
+            this.decryptedText = decryptedText;
+            this.key = key;
+        }
+
+        public String getDecryptedText() {
+            return decryptedText;
+        }
+
+        public int getKey() {
+            return key;
+        }
+    }
+
+    public Result decryptByBruteForce(String encryptedText, char[] alphabet) throws CipherException {
 
         Cipher cipher = new Cipher(alphabet);
 
@@ -26,8 +44,7 @@ public class BruteForce {
             }
         }
 
-        System.out.println("Подобрали ключ: " + bestFoundKey);
-        return bestDecryptedText;
+        return new Result(bestDecryptedText, bestFoundKey);
     }
 
     private int evaluateDecryptedText(String decryptedText) {
