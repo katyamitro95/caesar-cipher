@@ -64,27 +64,33 @@ public class MainApp {
     }
 
     private void encryptFile() throws CipherException {
-        String inputFile = askInputFile("Введите путь к исходному файлу для зашифровки: ");
-        String outputFile = askOutputFile("Введите путь к файлу для результата зашифровки: ");
-        int key = readValidKey();
-
-        String inputText = fileManager.readFile(inputFile);
-        String encryptedText = cipher.encrypt(inputText, key);
-        fileManager.writeFile(encryptedText, outputFile);
-
-        System.out.println("Текст файла был зашифрован и сохранен в: " + outputFile);
+        processFileWithKey(
+                "Введите путь к исходному файлу для зашифровки: ",
+                "Введите путь к файлу для результата зашифровки: ",
+                "Текст файла был зашифрован и сохранен в: ",
+                true
+        );
     }
 
     private void decryptFile() throws CipherException {
-        String inputFile = askInputFile("Введите путь к зашифрованному файлу: ");
-        String outputFile = askOutputFile("Введите путь к файлу для сохранения результата расшифровки: ");
+        processFileWithKey(
+                "Введите путь к зашифрованному файлу: ",
+                "Введите путь к файлу для сохранения результата расшифровки: ",
+                "Текст файла был расшифрован и сохранен в: ",
+                false
+        );
+    }
+
+    private void processFileWithKey(String input, String output, String st, boolean isEncrypt) throws CipherException {
+        String inputFile = askInputFile(input);
+        String outputFile = askOutputFile(output);
         int key = readValidKey();
 
         String inputText = fileManager.readFile(inputFile);
-        String decryptedText = cipher.decrypt(inputText, key);
-        fileManager.writeFile(decryptedText, outputFile);
+        String processedText = isEncrypt ? cipher.encrypt(inputText, key) : cipher.decrypt(inputText, key);
+        fileManager.writeFile(processedText, outputFile);
 
-        System.out.println("Текст файла был расшифрован и сохранен в: " + outputFile);
+        System.out.println(st + outputFile);
     }
 
     private void bruteForceFile() throws CipherException {
