@@ -92,11 +92,11 @@ public class MainApp {
         String outputFile = askOutputFile("Введите путь к файлу для сохранения результата расшифровки: ");
 
         String inputText = fileManager.readFile(inputFile);
-        String decryptedText = bruteForce.decryptByBruteForce(inputText, ALPHABET);
-        fileManager.writeFile(decryptedText, outputFile);
+        BruteForce.Result result = bruteForce.decryptByBruteForce(inputText, ALPHABET);
+        fileManager.writeFile(result.getDecryptedText(), outputFile);
 
+        System.out.println("Подобрали ключ: " + result.getKey());
         System.out.println("Текст файла был взломан и сохранен в: " + outputFile);
-
     }
 
     private int readValidKey() {
