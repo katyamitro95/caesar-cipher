@@ -81,7 +81,7 @@ public class MainApp {
         );
     }
 
-    private void processFileWithKey(String input, String output, String st, boolean isEncrypt) throws CipherException {
+    private void processFileWithKey(String input, String output, String successMessage, boolean isEncrypt) throws CipherException {
         String inputFile = askInputFile(input);
         String outputFile = askOutputFile(output);
         int key = readValidKey();
@@ -90,7 +90,7 @@ public class MainApp {
         String processedText = isEncrypt ? cipher.encrypt(inputText, key) : cipher.decrypt(inputText, key);
         fileManager.writeFile(processedText, outputFile);
 
-        System.out.println(st + outputFile);
+        System.out.println(successMessage + outputFile);
     }
 
     private void bruteForceFile() throws CipherException {
